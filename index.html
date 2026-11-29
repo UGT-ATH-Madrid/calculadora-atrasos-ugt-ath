@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b51227">
+<title>UGT ATH Madrid · Calculadora de atrasos</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#252525;background:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:linear-gradient(115deg,#071d48,#123c7b);color:white;border-bottom:6px solid #b51227}
+.head{max-width:1100px;margin:auto;padding:18px 24px;display:flex;align-items:center;gap:22px}
+.logo{width:118px;height:118px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.15;margin:0 0 8px}
+.subtitle{margin:0;color:#e5eaf5;line-height:1.5;font-size:14px}
+.tag{display:inline-block;margin-top:10px;padding:5px 10px;border:1px solid #ffffff70;border-radius:20px;font-size:11px;letter-spacing:1px;font-weight:750}
+main{max-width:1100px;margin:20px auto;padding:0 18px}
+.frame-wrap{height:calc(100vh - 190px);min-height:1100px;overflow:hidden;border:1px solid #d7dce5;border-radius:14px;background:#f7f4f4;box-shadow:0 8px 28px #071d4814}
+iframe{display:block;width:100%;height:calc(100% + 340px);border:0;transform:translateY(-340px);background:#f7f4f4}
+.note{font-size:12px;color:#667085;margin:12px 2px 22px;line-height:1.5}
+@media(max-width:600px){.head{padding:14px;gap:13px}.logo{width:82px;height:82px}.subtitle{font-size:12px}.frame-wrap{height:calc(100vh - 145px);min-height:1050px}iframe{height:calc(100% + 320px);transform:translateY(-320px)}main{padding:0 8px;margin-top:12px}}
+@media print{header,.note{display:none}main{margin:0;padding:0}.frame-wrap{height:auto;min-height:100vh;overflow:visible;border:0}iframe{transform:none;height:100vh}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <img class="logo" src="logo-ugt-ath.jpg" alt="Logotipo de la Sección Sindical UGT ATH Madrid">
+    <div>
+      <h1>Calculadora de atrasos</h1>
+      <p class="subtitle">Sección Sindical UGT · Ambulancias Tenorio Madrid</p>
+      <span class="tag">HERRAMIENTA ORIENTATIVA</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="frame-wrap">
+    <iframe
+      src="https://ugt-sanir-programados.github.io/calculadora-retrasos/"
+      title="Calculadora de atrasos original"
+      loading="eager"
+      referrerpolicy="no-referrer"
+      allow="clipboard-read; clipboard-write">
+    </iframe>
+  </div>
+  <p class="note">Esta versión conserva el formulario y el motor de cálculo de la calculadora original. Para utilizarla necesita conexión a Internet. Las estimaciones y sus limitaciones son las indicadas en la herramienta original.</p>
+</main>
+</body>
+</html>

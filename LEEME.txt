@@ -1,0 +1,17 @@
+UGT ATH Madrid — Calculadora de atrasos (clon visual)
+
+CONTENIDO
+- index.html: página de entrada con la identidad visual de UGT ATH Madrid.
+- logo-ugt-ath.jpg: logotipo facilitado.
+
+FUNCIONAMIENTO
+La página muestra la calculadora original dentro de un marco, sustituyendo visualmente su cabecera por la identidad de UGT ATH Madrid. De este modo mantiene el formulario, las tablas y el motor de cálculo originales sin alterar sus reglas.
+
+IMPORTANTE
+Esta primera versión necesita Internet porque carga la calculadora original desde GitHub Pages. No es una copia autónoma del motor de cálculo. La herramienta sigue calculando conforme a las tablas y reglas de Sanir Programado, tal como se ha solicitado al elegir clonar.
+
+PUBLICACIÓN EN GITHUB PAGES
+1. Crear un repositorio nuevo en GitHub.
+2. Subir index.html y logo-ugt-ath.jpg a la raíz del repositorio.
+3. En Settings > Pages, elegir Deploy from a branch, rama main y carpeta /(root).
+4. Guardar y esperar a que GitHub Pages publique la web.
