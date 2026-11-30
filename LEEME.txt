@@ -1,0 +1,13 @@
+CALCULADORA DE ATRASOS — UGT ATH MADRID — VERSIÓN ACUMULADA
+
+Archivos para subir a la raíz del repositorio:
+- index.html
+- logo-ugt-ath.jpg
+
+La empresa no ha abonado ninguna de las subidas salariales.
+Por ello:
+- Para los atrasos de 2025, se compara la tabla 2025 con la de 2024.
+- Para los atrasos de 2026, se compara la tabla 2026 directamente con la de 2024.
+Así, 2026 incluye tanto el incremento de 2025 como el incremento adicional de 2026.
+
+Se calculan salario base, plus de convenio, plus de transporte (máximo 11 meses por año) y tres pagas extraordinarias. La herramienta es orientativa y debe contrastarse con el convenio publicado y nóminas reales antes de utilizarse en reclamaciones.
