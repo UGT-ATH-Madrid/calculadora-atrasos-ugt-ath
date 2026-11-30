@@ -1,0 +1,26 @@
+CALCULADORA SIMPLE DE ATRASOS — UGT ATH MADRID
+
+Archivos para subir a la raíz del repositorio:
+- index.html
+- logo-ugt-ath.jpg
+
+Qué pide al trabajador:
+1) Categoría profesional.
+2) Fecha de alta (antigüedad).\n3) Último día trabajado en 2025 y último día trabajado en 2026 (para personas que causaron baja antes de finalizar el año).
+4) Meses trabajados para el plus de transporte en 2025 y 2026 (máximo 11 por año; se sugieren automáticamente según la fecha de alta y se pueden corregir).
+
+Conceptos calculados:
+- Diferencia de salario base y plus de convenio, comparando 2025 con 2024 y 2026 con 2025.
+- Diferencia de plus de transporte por meses indicados, con tope de 11 meses por año.
+- Diferencia de tres pagas extra (marzo, julio y diciembre), con periodos de devengo y prorrateo por días naturales conforme al artículo 18.
+- Antigüedad conforme al artículo 16.
+
+Fuentes y cautelas:
+- Tablas 2025 y 2026: Convenio colectivo sectorial de transporte sanitario de la Comunidad de Madrid, Anexos I y II.
+- Tablas 2024 de referencia: tabla anterior incluida en el código original de la calculadora UGT Sanir Programado facilitado por el usuario; conviene contrastarlas con la tabla aplicable a Ambulancias Tenorio antes de difundir resultados.
+- Art. 16: antigüedad 3% al cumplir tres años, +1% por año a partir del cuarto; topes 20%, 22% desde 2030 y 25% desde 2031.
+- Art. 18: pagas extraordinarias de marzo, julio y diciembre; marzo devenga año natural anterior, julio del 1 de julio al 30 de junio y diciembre año natural; prorrateo por días naturales.
+- Art. 21: plus de transporte según anexos; la calculadora compara la cuantía de tabla año a año y aplica los meses indicados, máximo 11.
+- Herramienta orientativa. No calcula atrasos ya abonados, mejoras de empresa, pluses variables ni conceptos no indicados.
+
+IMPORTANTE: Antes de publicar como herramienta de reclamación, comprobar con una nómina real y confirmar que las cuantías de referencia 2024 corresponden a las que se abonaban en Ambulancias Tenorio.

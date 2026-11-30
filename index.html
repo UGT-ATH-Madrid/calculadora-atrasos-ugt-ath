@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092653"><title>Calculadora de atrasos · UGT ATH Madrid</title>
+<style>
+:root{--navy:#092653;--blue:#174985;--red:#bd1528;--bg:#f3f5f9;--line:#dce2ec;--ink:#202938}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(115deg,#061a3b,#174985);color:#fff;border-bottom:6px solid var(--red)}
+.head{max-width:980px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:17px}
+.logo{width:105px;height:105px;object-fit:contain;border-radius:10px}
+h1{font-size:clamp(22px,3.8vw,33px);line-height:1.12;margin:0 0 7px}.sub{margin:0;color:#e5edf8}.tag{display:inline-block;margin-top:9px;padding:4px 10px;border:1px solid #ffffff80;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:.5px}
+main{max-width:980px;margin:20px auto;padding:0 14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;margin-bottom:15px;box-shadow:0 4px 15px #10264b0a}
+h2{font-size:19px;color:var(--navy);margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:700;color:#344054}
+input,select{width:100%;margin-top:5px;padding:11px;border:1px solid #cbd3df;border-radius:8px;font:inherit;background:#fff;color:#202938}
+.hint{font-size:12px;color:#667085;font-weight:normal;margin-top:5px;display:block}
+.transport{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;margin:10px 0}
+.transport input{max-width:130px}
+button{border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:8px 8px 0 0}
+.primary{background:var(--red);color:white}.secondary{background:#e8edf5;color:var(--navy)}
+.total{font-size:clamp(28px,5vw,38px);font-weight:800;color:var(--red);margin:5px 0 15px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f3f5f9;color:#344054}
+.scroll{overflow-x:auto}.warning{border-left:4px solid #d28a00;background:#fff8e9;padding:12px 14px;border-radius:6px;font-size:12px;color:#554016}
+.hide{display:none}.error{color:#b42318;font-size:13px;font-weight:bold}
+footer{max-width:980px;margin:12px auto 28px;padding:0 16px;color:#667085;font-size:12px}
+@media(max-width:600px){.head{padding:12px;gap:12px}.logo{width:78px;height:78px}.grid{grid-template-columns:1fr}.card{padding:15px}.transport{grid-template-columns:1fr 105px}}
+@media print{body{background:#fff}header{background:#fff;color:#111;border-bottom:2px solid #bd1528}.sub{color:#222}.tag{color:#222;border-color:#777}button{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="head"><img class="logo" src="logo-ugt-ath.jpg" alt="Logotipo UGT ATH Madrid"><div>
+<h1>Calculadora de atrasos salariales</h1><p class="sub">Sección Sindical de Ambulancias Tenorio e Hijos en Madrid</p>
+<span class="tag">CONVENIO TRANSPORTE SANITARIO · MADRID</span></div></div></header>
+<main>
+<section class="card">
+<h2>1. Selecciona tu categoría y antigüedad</h2>
+<div class="grid">
+<label>Categoría profesional<select id="category"></select></label>
+<label>Fecha de alta (antigüedad)<input id="hire" type="date" value="2020-01-01"><span class="hint">Fecha de ingreso en la empresa.</span></label>
+</div>
+</section>
+<section class="card">
+<h2>2. Periodo trabajado en cada año</h2>
+<p class="hint">Indica el último día que trabajaste en cada año. Si continúas trabajando durante todo el año, deja la fecha que aparece por defecto. Si causaste baja antes, selecciona tu último día de trabajo.</p>
+<div class="grid">
+<label>Último día trabajado en 2025<input id="end2025" type="date" value="2025-12-31"></label>
+<label>Último día trabajado en 2026<input id="end2026" type="date" value="2026-11-30"></label>
+</div>
+</section>
+<section class="card">
+<h2>3. Meses trabajados para el plus de transporte</h2>
+<p class="hint">Indica los meses que has trabajado en cada año. El máximo computable es de 11 meses, al descontarse un mes correspondiente a vacaciones. Puedes modificar los valores si no has trabajado el año completo.</p>
+<div class="transport"><div><b>Año 2025</b><span class="hint">Meses trabajados para el plus de transporte</span></div><input id="m2025" type="number" min="0" max="11" step="1" value="11" aria-label="Meses trabajados 2025"></div>
+<div class="transport"><div><b>Año 2026</b><span class="hint">Meses trabajados para el plus de transporte</span></div><input id="m2026" type="number" min="0" max="11" step="1" value="11" aria-label="Meses trabajados 2026"></div>
+<p class="hint">Al introducir la fecha de alta se propone automáticamente el número de meses; puedes corregirlo manualmente. Nunca se aplicarán más de 11 meses por año.</p>
+</section>
+<section class="card">
+<h2>4. Resultado del cálculo</h2>
+<p class="hint">La calculadora compara las tablas anteriores con las nuevas cuantías del convenio: 2025 frente a 2024 y 2026 frente a 2025.</p>
+<div class="error" id="error"></div>
+<button class="primary" id="calculate">Calcular atrasos</button>
+<button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+<div id="results" class="hide">
+<h3>Resumen de atrasos estimados</h3><div class="total" id="grand">0,00 €</div>
+<div class="scroll"><table><thead><tr><th>Concepto</th><th>2025</th><th>2026</th><th>Total</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+<h3>Desglose de pagas extraordinarias</h3><div class="scroll"><table><thead><tr><th>Paga</th><th>2025</th><th>2026</th></tr></thead><tbody id="extras"></tbody></table></div>
+<p class="hint" id="periods"></p>
+</div>
+</section>
+<section class="card">
+<h2>Cómo se calcula</h2>
+<div class="warning"><b>Estimación básica:</b> se tienen en cuenta únicamente salario base, plus de convenio, plus de transporte y tres pagas extraordinarias. La antigüedad se calcula conforme al artículo 16 y se incorpora a las pagas extraordinarias conforme al artículo 18. No se solicitan nóminas ni importes individuales.</div>
+<p class="hint">Para 2025 se compara la tabla salarial de 2025 con la de 2024. Para 2026 se compara la de 2026 con la de 2025. El salario base y el plus de convenio se calculan por los días de alta en cada año. El plus de transporte se calcula con los meses que indiques, hasta un máximo de 11 por año.</p>
+<p class="hint">Las pagas extra son marzo, julio y diciembre. Se aplica su periodo de devengo y se prorratea por días naturales cuando no se ha trabajado todo el periodo, de acuerdo con el artículo 18 del convenio.</p>
+<p class="hint">No se incluyen otros conceptos (nocturnidad, festivos trabajados, horas extraordinarias, dietas, mejoras de empresa, garantías personales ni atrasos ya abonados). El resultado es orientativo y debe comprobarse con las nóminas antes de formular una reclamación.</p>
+</section>
+</main>
+<footer>Sección Sindical de Ambulancias Tenorio e Hijos en Madrid · UGT. Tablas salariales del convenio sectorial de transporte sanitario de la Comunidad de Madrid.</footer>
+<script>
+const T={"2024": {"Director/a área": 2517.18, "Diplomado/a": 2139.76, "Técnico superior": 2317.06, "Técnico medio": 2139.76, "Jefe/a de equipo": 1679.2, "Jefe/a de tráfico": 1805.85, "Jefe/a de taller": 1741.98, "Oficial administrativo": 1771.35, "Auxiliar administrativo": 1552.61, "Coordinador/a · operador/a de respuesta": 1624.9, "Teleoperador/a · operador/a de demanda": 1564.05, "Ordenanza": 1050.79, "Analista de proceso de datos": 2139.76, "Programador/a": 1771.35, "Operador/a": 1564.05, "Médico/a": 2738.43, "DUE (antes ATS)": 2139.76, "TES conductor/a": 1705.4, "TES ayudante conductor/a y camillero/a": 1526.38, "TES camillero/a": 1453.11, "Mecánico/a": 1649.34, "Ayudante mecánico/a": 1494.93, "Chapista": 1598.63, "Pintor/a": 1598.63, "Personal limpieza": 1050.79, "Personal mantenimiento": 1050.79, "plusConvenio": 200.01, "plusTransporte": 99.88}, "2025": {"Director/a área": 2567.52, "Diplomado/a": 2182.56, "Técnico superior": 2363.4, "Técnico medio": 2182.56, "Jefe/a de equipo": 1712.78, "Jefe/a de tráfico": 1841.97, "Jefe/a de taller": 1776.82, "Oficial administrativo": 1806.78, "Auxiliar administrativo": 1583.66, "Coordinador/a · operador/a de respuesta": 1657.4, "Teleoperador/a · operador/a de demanda": 1595.33, "Ordenanza": 1071.81, "Analista de proceso de datos": 2182.56, "Programador/a": 1806.78, "Operador/a": 1595.33, "Médico/a": 2793.2, "DUE (antes ATS)": 2182.56, "TES conductor/a": 1739.51, "TES ayudante conductor/a y camillero/a": 1556.91, "TES camillero/a": 1482.17, "Mecánico/a": 1682.33, "Ayudante mecánico/a": 1524.83, "Chapista": 1630.6, "Pintor/a": 1630.6, "Personal limpieza": 1071.81, "Personal mantenimiento": 1071.81, "plusConvenio": 204.01, "plusTransporte": 101.88}, "2026": {"Director/a área": 2644.55, "Diplomado/a": 2248.03, "Técnico superior": 2434.3, "Técnico medio": 2248.03, "Jefe/a de equipo": 1764.17, "Jefe/a de tráfico": 1897.23, "Jefe/a de taller": 1830.12, "Oficial administrativo": 1860.98, "Auxiliar administrativo": 1631.17, "Coordinador/a · operador/a de respuesta": 1707.12, "Teleoperador/a · operador/a de demanda": 1643.19, "Ordenanza": 1103.96, "Analista de proceso de datos": 2248.03, "Programador/a": 1860.98, "Operador/a": 1643.19, "Médico/a": 2876.99, "DUE (antes ATS)": 2248.03, "TES conductor/a": 1791.69, "TES ayudante conductor/a y camillero/a": 1603.61, "TES camillero/a": 1526.64, "Mecánico/a": 1732.8, "Ayudante mecánico/a": 1570.57, "Chapista": 1679.52, "Pintor/a": 1679.52, "Personal limpieza": 1103.96, "Personal mantenimiento": 1103.96, "plusConvenio": 210.13, "plusTransporte": 104.93}}, ROLES=["Director/a área", "Diplomado/a", "Técnico superior", "Técnico medio", "Jefe/a de equipo", "Jefe/a de tráfico", "Jefe/a de taller", "Oficial administrativo", "Auxiliar administrativo", "Coordinador/a · operador/a de respuesta", "Teleoperador/a · operador/a de demanda", "Ordenanza", "Analista de proceso de datos", "Programador/a", "Operador/a", "Médico/a", "DUE (antes ATS)", "TES conductor/a", "TES ayudante conductor/a y camillero/a", "TES camillero/a", "Mecánico/a", "Ayudante mecánico/a", "Chapista", "Pintor/a", "Personal limpieza", "Personal mantenimiento"];
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+$('category').innerHTML=ROLES.map((r,i)=>`<option value="${i}" ${i===17?'selected':''}>${r}</option>`).join('');
+function utc(y,m,d){return new Date(Date.UTC(y,m,d))}
+function daysBetween(a,b){return Math.max(0,Math.round((b-a)/86400000)+1)}
+function seniority(day,hire){
+ let years=day.getUTCFullYear()-hire.getUTCFullYear();
+ let ann=utc(hire.getUTCFullYear()+years,hire.getUTCMonth(),Math.min(hire.getUTCDate(),new Date(Date.UTC(hire.getUTCFullYear()+years,hire.getUTCMonth()+1,0)).getUTCDate()));
+ // El porcentaje entra en vigor el primer día del mes siguiente al aniversario.
+ let effective=utc(ann.getUTCFullYear(),ann.getUTCMonth()+1,1);
+ if(day<effective)years--;
+ if(years<3)return 0;
+ return Math.min(years, day.getUTCFullYear()>=2031?25:day.getUTCFullYear()>=2030?22:20);
+}
+function getMonthAmounts(year,month,hire,cat,lastDay){
+ const start=utc(year,month,1),monthEnd=utc(year,month+1,0),nd=monthEnd.getUTCDate();
+ const end=monthEnd<lastDay?monthEnd:lastDay;
+ const ref=year-1, target=T[year], previous=T[ref];
+ let targetSum=0,previousSum=0;
+ for(let d=1;d<=end.getUTCDate();d++){
+  const day=utc(year,month,d);
+  if(day<hire || day>end)continue;
+  const ant=seniority(day,hire)/100;
+  targetSum+=(target[ROLES[cat]]+target.plusConvenio+target[ROLES[cat]]*ant)/nd;
+  previousSum+=(previous[ROLES[cat]]+previous.plusConvenio+previous[ROLES[cat]]*ant)/nd;
+ }
+ return {diff:round(targetSum-previousSum)};
+}
+function extraAmount(payYear,month,tableYear,hire,cat,lastDay){
+ let start,end;
+ if(month===2){start=utc(payYear-1,0,1);end=utc(payYear-1,11,31)}
+ else if(month===6){start=utc(payYear-1,6,1);end=utc(payYear,5,30)}
+ else {start=utc(payYear,0,1);end=utc(payYear,11,31)}
+ if(end>lastDay)end=lastDay;
+ const totalDays=daysBetween(start,month===2?utc(payYear-1,11,31):(month===6?utc(payYear,5,30):utc(payYear,11,31)));
+ const effectiveStart=hire>start?hire:start;
+ if(effectiveStart>end || end<start)return 0;
+ const eligible=daysBetween(effectiveStart,end);
+ const base=T[tableYear][ROLES[cat]],plus=T[tableYear].plusConvenio;
+ const ant=base*seniority(end,hire)/100;
+ return round(((base+plus+ant)*eligible/totalDays));
+}
+function extraDiff(payYear,month,hire,cat,lastDay){
+ return round(extraAmount(payYear,month,payYear,hire,cat,lastDay)-extraAmount(payYear,month,payYear-1,hire,cat,lastDay));
+}
+function autoMonths(){
+ const hireVal=$('hire').value;if(!hireVal)return;
+ const hire=new Date(hireVal+'T00:00:00Z');
+ for(const y of [2025,2026]){
+  const endVal=$('end'+y)?.value || `${y}-12-31`;
+  const lastDay=new Date(endVal+'T00:00:00Z');
+  const start=hire>utc(y,0,1)?hire:utc(y,0,1),end=lastDay<utc(y,11,31)?lastDay:utc(y,11,31);
+  const fraction=start>end?0:Math.min(11,Math.ceil(daysBetween(start,end)/30.4375));
+  $(('m'+y)).value=Math.min(11,fraction);
+ }
+}
+function calculate(){
+ $('error').textContent='';
+ if(!$('hire').value){$('error').textContent='Introduce tu fecha de alta (antigüedad).';return}
+ const hire=new Date($('hire').value+'T00:00:00Z'),cat=Number($('category').value);
+ const result={2025:{salary:0,extras:0,transport:0},2026:{salary:0,extras:0,transport:0}};
+ for(const y of [2025,2026]){
+  const lastDay=new Date($('end'+y).value+'T00:00:00Z');
+  if(lastDay<utc(y,0,1)){result[y].total=0;continue;}
+  for(let m=0;m<12;m++){const v=getMonthAmounts(y,m,hire,cat,lastDay);result[y].salary+=v.diff}
+  const months=Math.max(0,Math.min(11,Math.floor(Number($('m'+y).value)||0)));
+  result[y].transport=round((T[y].plusTransporte-T[y-1].plusTransporte)*months);
+  for(const m of [2,6,11])result[y].extras+=extraDiff(y,m,hire,cat,lastDay);
+  result[y].salary=round(result[y].salary);result[y].extras=round(result[y].extras);
+  result[y].total=round(result[y].salary+result[y].extras+result[y].transport);
+ }
+ const total=round(result[2025].total+result[2026].total);
+ $('grand').textContent=money(total);
+ const rows=[
+ ['Salario base + plus de convenio','salary'],
+ ['Plus de transporte','transport'],
+ ['Pagas extraordinarias','extras'],
+ ['TOTAL ANUAL','total']
+ ];
+ $('breakdown').innerHTML=rows.map(([name,key])=>`<tr><td>${name}</td><td>${money(result[2025][key])}</td><td>${money(result[2026][key])}</td><td><b>${money(result[2025][key]+result[2026][key])}</b></td></tr>`).join('');
+ const names=['Marzo','Julio','Diciembre'];
+ $('extras').innerHTML=[2025,2026].map(y=>names.map((n,i)=>`<tr><td>${n} ${y}</td><td>${y===2025?money(extraDiff(2025,[2,6,11][i],hire,cat,new Date($('end2025').value+'T00:00:00Z'))):'—'}</td><td>${y===2026?money(extraDiff(2026,[2,6,11][i],hire,cat,new Date($('end2026').value+'T00:00:00Z'))):'—'}</td></tr>`).join('')).join('');
+ $('periods').textContent=`Categoría: ${ROLES[cat]}. Antigüedad: ${$('hire').value.split('-').reverse().join('/')}. Último día trabajado: ${$('end2025').value.split('-').reverse().join('/')} (2025) y ${$('end2026').value.split('-').reverse().join('/')} (2026). Meses de transporte: ${Math.max(0,Math.min(11,Number($('m2025').value)||0))} en 2025 y ${Math.max(0,Math.min(11,Number($('m2026').value)||0))} en 2026.`;
+ $('results').classList.remove('hide');$('results').scrollIntoView({behavior:'smooth'});
+}
+$('calculate').addEventListener('click',calculate);
+$('hire').addEventListener('change',()=>{autoMonths();});
+['end2025','end2026'].forEach(id=>$(id).addEventListener('change',()=>{autoMonths();}));
+['m2025','m2026'].forEach(id=>$(id).addEventListener('change',()=>{$(id).value=Math.max(0,Math.min(11,Math.floor(Number($(id).value)||0)))}));
+autoMonths();
+</script></body></html>
